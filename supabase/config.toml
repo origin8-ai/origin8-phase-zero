@@ -1,0 +1,13 @@
+# Supabase Configuration
+
+[project]
+# Project configuration will be added during workshop/initialization
+
+[api]
+# API settings
+
+[auth]
+# Authentication settings
+
+[db]
+# Database settings
