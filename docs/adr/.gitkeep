@@ -1,0 +1,4 @@
+# Architectural Decision Records
+
+This directory will contain ADRs created during the workshop.
+Each ADR follows the template in `.cursor/rules/decision-templates.md`.

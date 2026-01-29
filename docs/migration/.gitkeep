@@ -1,0 +1,4 @@
+# Migration Plans
+
+This directory will contain migration plans if the team decides to rebuild.
+Includes database migration strategies, code migration paths, and rollback plans.
