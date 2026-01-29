@@ -1,0 +1,10 @@
+# Frontend Application (React/Vite)
+
+This directory will contain the main web application built with:
+- TypeScript
+- React
+- Vite
+- TanStack Query
+- Tailwind CSS
+
+Structure follows feature-first architecture (see `.agents/skills/solid/references/architecture.md`).

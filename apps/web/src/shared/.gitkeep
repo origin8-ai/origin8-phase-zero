@@ -1,0 +1,4 @@
+# Shared Code
+
+Truly shared components, hooks, and utilities used across multiple features.
+Only place code here if it's used by 3+ features.
