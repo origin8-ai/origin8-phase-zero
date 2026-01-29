@@ -24,6 +24,7 @@
 ### Quick Links
 - [Structure Guardrails](docs/STOP_CONDITIONS.md)
 - [Workshop Context & Phases](docs/workshop/context.md)
+- [Facilitator Dry-Run Checklist](docs/workshop/facilitator-dry-run-checklist.md)
 - [Stack Reference](docs/STACK_REFERENCE.md)
 - [Standards (commits, ADRs, code)](docs/STANDARDS.md)
 
