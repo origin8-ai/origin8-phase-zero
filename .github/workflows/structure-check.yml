@@ -1,0 +1,93 @@
+name: Structure Check
+
+on:
+  pull_request:
+    branches:
+      - main
+      - 'workshop/**'
+
+jobs:
+  check-structure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      
+      - name: Check for new top-level directories
+        run: |
+          echo "Checking for new top-level directories..."
+          
+          # Get list of changed files
+          git diff --name-only origin/${{ github.base_ref }}...HEAD > changed_files.txt
+          
+          # Check for new top-level directories (anything with / that's not in allowed dirs)
+          ALLOWED_DIRS="^(\.github|\.agents|\.cursor|apps|docs|packages|prototypes|scripts|supabase)/"
+          
+          NEW_TOP_LEVEL=$(cat changed_files.txt | grep -v "$ALLOWED_DIRS" | grep "/" | cut -d'/' -f1 | sort -u || true)
+          
+          if [ -n "$NEW_TOP_LEVEL" ]; then
+            echo "❌ ERROR: New top-level directories detected:"
+            echo "$NEW_TOP_LEVEL"
+            echo ""
+            echo "New top-level directories require an ADR. See docs/STOP_CONDITIONS.md"
+            exit 1
+          fi
+          
+          echo "✅ No new top-level directories"
+      
+      - name: Check allowed edit lanes
+        run: |
+          echo "Checking that changes are within allowed lanes..."
+          
+          # Allowed lanes for workshop participants
+          ALLOWED_LANES=(
+            "^apps/web/src/features/workshop-outcome/"
+            "^prototypes/"
+            "^docs/adr/"
+            "^docs/workshop/"
+            "^\.github/"
+          )
+          
+          # Read changed files
+          VIOLATIONS=""
+          while IFS= read -r file; do
+            ALLOWED=false
+            
+            # Check if file matches any allowed lane
+            for pattern in "${ALLOWED_LANES[@]}"; do
+              if echo "$file" | grep -qE "$pattern"; then
+                ALLOWED=true
+                break
+              fi
+            done
+            
+            # Also allow package.json, tsconfig, vite config at any level
+            if echo "$file" | grep -qE "(package\.json|tsconfig.*\.json|vite\.config\.|\.gitignore)$"; then
+              ALLOWED=true
+            fi
+            
+            if [ "$ALLOWED" = false ]; then
+              VIOLATIONS="$VIOLATIONS\n  - $file"
+            fi
+          done < changed_files.txt
+          
+          if [ -n "$VIOLATIONS" ]; then
+            echo "⚠️  WARNING: Files outside allowed workshop lanes detected:"
+            echo -e "$VIOLATIONS"
+            echo ""
+            echo "Allowed lanes:"
+            echo "  - apps/web/src/features/workshop-outcome/"
+            echo "  - prototypes/"
+            echo "  - docs/adr/"
+            echo "  - docs/workshop/"
+            echo ""
+            echo "See docs/STOP_CONDITIONS.md for structure rules"
+            echo ""
+            echo "If this is intentional, document in PR and get facilitator approval."
+            # Don't fail, just warn - facilitator will make final call
+          else
+            echo "✅ All changes within allowed lanes"
+          fi
