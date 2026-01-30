@@ -72,3 +72,7 @@ You are assisting a 3-person team (Roy, Todd, Maxi) making a critical architectu
 - Frontend: TypeScript, React, Vite, TanStack Query, Tailwind
 - Backend: Supabase (PostgreSQL, Edge Functions, RLS)
 - Tools: Git, GitHub, Cursor
+
+## Live Session Resources
+- **Operator Timeline**: See `docs/workshop/facilitation-operator-timeline.md` for minute-by-minute execution control script (what to say, check, and when to intervene during live session)
+- **Dry-Run Checklist**: See `docs/workshop/facilitator-dry-run-checklist.md` for pre-workshop rehearsal checklist

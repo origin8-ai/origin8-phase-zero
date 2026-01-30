@@ -302,3 +302,4 @@ npm install
 - [Setup Guide](docs/workshop/01-setup.md)
 - [Execution Flow](docs/workshop/02-execution-flow.md)
 - [Retro & Reset](docs/workshop/03-retro-and-reset.md)
+- [Facilitation Operator Timeline](docs/workshop/facilitation-operator-timeline.md) (facilitator only)
